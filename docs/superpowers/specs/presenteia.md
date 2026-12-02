@@ -48,6 +48,7 @@ Todo presente vira dinheiro; a taxa sai sempre do valor que o aniversariante rec
 | Reserva | Ao iniciar o pagamento, a cota fica reservada por 15 minutos. No Pix manual, a reserva vira contribuição aguardando confirmação e continua ocupando o valor. |
 | Reembolso | O convidado cancela sozinho em até 7 dias após pagar. |
 | Saldo e saque | Cada presente fica "a liberar" por 7 dias + o prazo do provedor; depois vira "disponível" e pode ser sacado a qualquer momento (fatia 4). |
+| Comunicação com o convidado | As telas do convidado falam de presente, cota e valor, **sem destacar** que o presente vira dinheiro (decisão de 01/12/2026). A explicação completa e verdadeira fica sempre disponível em `/como-funciona`, linkada no rodapé de toda página e no checkout. Nenhum texto pode afirmar que a plataforma compra ou entrega o item. |
 | Pós-presente | Ação principal: compartilhar a lista no WhatsApp com mensagem pronta. Link secundário: criar a própria lista. |
 
 ## O que o sistema não pode permitir

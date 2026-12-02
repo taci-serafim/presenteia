@@ -18,7 +18,10 @@ export function Rodape() {
     <footer className="mx-auto max-w-5xl px-4 py-10 text-sm text-apoio">
       <p>
         <span aria-hidden>✱ </span>
-        Todo presente vira dinheiro para quem faz aniversário. Valores e contatos de quem presenteia não aparecem na lista.
+        Valores e contatos de quem presenteia não aparecem na lista.{" "}
+        <Link href="/como-funciona" className="font-semibold text-tinta underline underline-offset-4">
+          Como funciona
+        </Link>
       </p>
     </footer>
   );

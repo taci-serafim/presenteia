@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const nome = primeiroNome(dados.lista.homenageadoNome);
   return {
     title: `Aniversário de ${nome}`,
-    description: `Escolha um presente pra ${nome}. Todo presente vira o que ${nome} quer de verdade.`,
+    description: `Escolha um presente pra ${nome}: inteiro, uma cota ou o valor que couber.`,
     // Lista privada: só por link, fora do Google.
     robots: dados.lista.publica ? undefined : { index: false, follow: false },
   };
@@ -44,8 +44,7 @@ export default async function PaginaLista({ params }: Props) {
           <p className="rotulo">Aniversário ✱ {diaMes(lista.dataAniversario)}</p>
           <h1 className="titulo text-4xl sm:text-6xl">{lista.homenageadoNome}</h1>
           <p className="max-w-2xl text-lg">
-            Cada presente desta lista vira dinheiro pra {nome} usar no que escolheu. Pode ser inteiro, uma cota ou o valor que
-            couber.
+            {nome} escolheu cada presente desta lista. Você pode dar inteiro, uma cota ou o valor que couber.
           </p>
         </section>
 

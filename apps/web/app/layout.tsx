@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/api";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Presenteia?", template: "%s · Presenteia?" },
-  description: "Lista de aniversário em que todo presente vira o que a pessoa quer de verdade.",
+  description: "Lista de aniversário com o que a pessoa quer de verdade: presenteie inteiro ou uma parte.",
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
