@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Tokens do design.md. Mudou aqui? Atualize o design.md e confira o /showcase. */
+@theme {
+  --color-papel: #ffffff;
+  --color-tinta: #0b0b0b;
+  --color-rosa: #ff2598;
+  --color-amarelo: #ffdb00;
+  --color-neutro: #c5c1b9;
+  --color-apoio: #4a4a48; /* texto secundário: 9,1:1 sobre branco */
+  --color-fundo: #faf8f4;
+
+  --font-titulo: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --font-texto: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-bloco: 4px 4px 0 0 #0b0b0b;
+  --shadow-bloco-sm: 2px 2px 0 0 #0b0b0b;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 2px;
+}
+
+.titulo {
+  font-family: var(--font-titulo);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@keyframes confete-cai {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--deriva, 0), 105vh, 0) rotate(540deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .confete { display: none; }
+}
