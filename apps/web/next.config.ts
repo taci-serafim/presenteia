@@ -10,7 +10,8 @@ const config: NextConfig = {
   // .env único na raiz do monorepo
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787",
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    // No Render, RENDER_EXTERNAL_URL já traz o endereço público da web.
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000",
   },
   turbopack: { root: path.join(__dirname, "../..") },
   async headers() {

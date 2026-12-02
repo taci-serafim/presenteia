@@ -27,9 +27,15 @@ Para o Pix manual, preencha no `.env`: `PIX_CHAVE` (sua chave), `PIX_NOME` e `PI
 
 > **Atenção:** no Pix manual o dinheiro cai na sua conta, não na do aniversariante. Use só para testes com pessoas conhecidas (ver Riscos na spec).
 
+### Publicar no Render
+
+Tudo está em `render.yaml` (banco, API e web, planos gratuitos). No painel do Render: **New → Blueprint**, escolha este repositório e aprove. Depois, no serviço `presenteia-api` → Environment, preencha `PIX_CHAVE`, `PIX_NOME` e `PIX_CIDADE` e troque `PAGAMENTO_MODO` para `pix_manual`. O `ADMIN_TOKEN` é gerado pelo Render e fica visível só no painel.
+
+> Plano gratuito: o serviço dorme após 15 min sem uso (a primeira visita demora ~1 min) e o banco gratuito expira em 30 dias. Para uso real, suba o plano.
+
 ### Dados
 
-`DATA_DRIVER=memoria` (padrão) roda com dados de exemplo que somem ao reiniciar. Para usar o Supabase:
+`DATA_DRIVER=memoria` (padrão) roda com dados de exemplo que somem ao reiniciar. Com `DATA_DRIVER=postgres` e `DATABASE_URL`, a API aplica `db/migrations` sozinha ao subir. Testes contra Postgres real: `TEST_DATABASE_URL=postgres://... npm test` (o banco é recriado: use um descartável). Supabase (guardado para o futuro):
 
 ```bash
 supabase start                  # Supabase local (precisa de Docker)

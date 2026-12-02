@@ -7,12 +7,12 @@ Decisões da Etapa 04 do AI Product Lab. Toda sessão do Claude segue este arqui
 | 1 | Linguagem e framework | TypeScript; Next.js na web (`apps/web`), Hono na API (`apps/api`) |
 | 2 | Repositório | Monorepo com npm workspaces |
 | 3 | Web e API | Separadas; a web só fala com a API por HTTP |
-| 4 | Banco | Supabase (Postgres) com RLS. Em desenvolvimento, `DATA_DRIVER=memoria` roda sem banco, com o mesmo contrato |
+| 4 | Banco | **Postgres do Render** (decisão de 01/12/2026, no lugar do Supabase): migrações em `db/migrations`, aplicadas pela API ao subir. Em desenvolvimento, `DATA_DRIVER=memoria` roda sem banco, com o mesmo contrato. `supabase/` fica guardado caso o Supabase volte |
 | 5 | O que o Claude segue sempre | Textos em português; comandos do `CLAUDE.md`; chaves só no `.env`; estas regras |
 | 6 | Rotinas obrigatórias | Antes de cada commit: `npm test`, `npm run build`, `npm run check:chaves` |
 | 7 | Padrão visual | `design.md` + componentes de `apps/web/components/ui`, vistos em `/showcase` |
 | 8 | Não faça | Ver `CLAUDE.md` |
-| 9 | Acesso ao banco | Só a API, com a chave secret no servidor |
+| 9 | Acesso ao banco | Só a API. Banco do Render sem acesso externo (`ipAllowList` vazio), senha só no painel. RLS ligado sem políticas: nenhum outro papel lê nada. Políticas por usuário voltam com o login (fatia 2) |
 | 10 | Integrações | Um service por fornecedor; pagamento só por `apps/api/src/services/pagamentos.ts`; webhook sempre com assinatura verificada |
 | 11 | Interface | Carregando, vazio, erro e espera sempre desenhados; erro diz o que houve e o que fazer |
 
@@ -39,7 +39,7 @@ Web (Next.js) ──HTTP──> API (Hono)
 ## Atomicidade da última cota
 
 A checagem "quanto falta" e a criação da reserva acontecem numa operação só:
-- no Supabase, a função `reservar_presente` trava a linha do presente (`for update`);
+- no Postgres, a função `reservar_presente` trava a linha do presente (`for update`); testado com 10 conexões simultâneas em `tests/postgres.test.ts`;
 - na memória, a checagem e a inserção rodam sem `await` entre elas.
 
 A regra de cálculo do restante existe em `dominio.ts` e é espelhada na função SQL. Se mudar uma, mude a outra e rode os testes.

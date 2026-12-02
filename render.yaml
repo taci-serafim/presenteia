@@ -1,0 +1,67 @@
+# Infraestrutura do Presenteia? no Render (planos gratuitos).
+# Banco, API e web nascem juntos a partir deste arquivo (Blueprint).
+# Segredos (PIX_*) não ficam aqui: são preenchidos no painel do Render.
+
+databases:
+  - name: presenteia-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "18"
+    ipAllowList: [] # só serviços do próprio Render conectam
+
+services:
+  - type: web
+    name: presenteia-api
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci && npm run build -w apps/api
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DRIVER
+        value: postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: presenteia-db
+          property: connectionString
+      - key: SEED_EXEMPLO
+        value: "true"
+      # simulado até a chave Pix ser preenchida no painel; depois troque para pix_manual
+      - key: PAGAMENTO_MODO
+        value: simulado
+      - key: PIX_CHAVE
+        sync: false
+      - key: PIX_NOME
+        sync: false
+      - key: PIX_CIDADE
+        sync: false
+      - key: TAXA_PERCENTUAL
+        value: "4"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: WEB_ORIGIN
+        fromService:
+          type: web
+          name: presenteia-web
+          property: host
+
+  - type: web
+    name: presenteia-web
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci && npm run build -w apps/web
+    startCommand: npm run start -w apps/web
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: presenteia-api
+          property: host

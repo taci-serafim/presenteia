@@ -4,9 +4,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Contribuicao, Lista, Presente, Reserva, StatusReserva } from "../dominio.js";
 import type { NovaReserva, Repo, ReservaComContexto, ResultadoReserva } from "./tipos.js";
 
-type Linha = Record<string, any>;
+export type Linha = Record<string, any>;
 
-const lista = (l: Linha): Lista => ({
+export const lista = (l: Linha): Lista => ({
   id: l.id,
   slug: l.slug,
   donoId: l.dono_id,
@@ -17,7 +17,7 @@ const lista = (l: Linha): Lista => ({
   fechaEm: l.fecha_em,
   publica: l.publica,
 });
-const presente = (p: Linha): Presente => ({
+export const presente = (p: Linha): Presente => ({
   id: p.id,
   listaId: p.lista_id,
   titulo: p.titulo,
@@ -32,7 +32,7 @@ const presente = (p: Linha): Presente => ({
   ativo: p.ativo,
   ordem: p.ordem,
 });
-const reserva = (r: Linha): Reserva => ({
+export const reserva = (r: Linha): Reserva => ({
   id: r.id,
   presenteId: r.presente_id,
   listaId: r.lista_id,
@@ -47,7 +47,7 @@ const reserva = (r: Linha): Reserva => ({
   expiraEm: new Date(r.expira_em).toISOString(),
   criadaEm: new Date(r.criada_em).toISOString(),
 });
-const contribuicao = (c: Linha): Contribuicao => ({
+export const contribuicao = (c: Linha): Contribuicao => ({
   id: c.id,
   reservaId: c.reserva_id,
   presenteId: c.presente_id,

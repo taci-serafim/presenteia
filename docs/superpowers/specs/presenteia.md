@@ -155,7 +155,8 @@ O convidado nunca faz login; o aniversariante entra por código no WhatsApp ou S
 
 Endereço: `presenteia.tacianaserafim.com.br`. Métrica principal: conversão da lista.
 
-- Repositório no GitHub, `main` protegida, uma branch por tarefa; dois projetos na Vercel (`apps/web` e `apps/api`); CI a cada PR.
+- Repositório no GitHub, `main` protegida, uma branch por tarefa; CI a cada PR (com Postgres real).
+- **Hospedagem (decisão de 01/12/2026): tudo no Render**, nos planos gratuitos, a partir do `render.yaml`: banco `presenteia-db`, API `presenteia-api` e web `presenteia-web`. Substitui Vercel e Supabase nesta fase; o login da fatia 2 terá de ser feito sem o Supabase Auth ou com ele conectado à parte.
 - Hooks bloqueiam leitura do `.env` e `rm -rf`; `/security-review` antes de cada merge; auditoria mensal.
 - Sentry para erros; PostHog com o funil `lista_vista` → `presente_aberto` → `checkout_iniciado` → `pagamento_confirmado`, mais `lista_compartilhada`. Valores, WhatsApp e dados de crianças nunca vão para o PostHog.
 

@@ -1,7 +1,10 @@
 // A web só fala com a API (decisão 3 e 9). Nunca com o banco.
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Aceita "meusite.onrender.com" (como o Render entrega) ou a URL completa. */
+const comProtocolo = (url: string) => (/^https?:\/\//.test(url) ? url : `https://${url}`);
+
+export const API_URL = comProtocolo(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787");
+export const SITE_URL = comProtocolo(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
 
 export type Formato = "inteiro" | "cotas" | "livre";
 
