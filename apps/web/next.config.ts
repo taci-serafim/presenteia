@@ -10,7 +10,9 @@ const config: NextConfig = {
   // .env único na raiz do monorepo
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787",
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    // Na Vercel, VERCEL_PROJECT_PRODUCTION_URL traz o endereço de produção da web.
+    NEXT_PUBLIC_SITE_URL:
+      process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "http://localhost:3000",
   },
   turbopack: { root: path.join(__dirname, "../..") },
   async headers() {
