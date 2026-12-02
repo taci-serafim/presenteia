@@ -27,6 +27,15 @@ Para o Pix manual, preencha no `.env`: `PIX_CHAVE` (sua chave), `PIX_NOME` e `PI
 
 > **Atenção:** no Pix manual o dinheiro cai na sua conta, não na do aniversariante. Use só para testes com pessoas conhecidas (ver Riscos na spec).
 
+### Publicar (Vercel + Supabase)
+
+1. **Supabase:** crie o projeto, aplique `supabase/migrations` (revisão humana antes) e, se quiser as listas de exemplo, `supabase/seed.sql`.
+2. **Vercel, projeto da API:** importe este repositório com *Root Directory* `apps/api`. A Vercel detecta o Hono em `src/index.ts`. Variáveis: `DATA_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (chave secret), `WEB_ORIGIN` (endereço da web), `ADMIN_TOKEN`, `PAGAMENTO_MODO` e, para Pix, `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`.
+3. **Vercel, projeto da web:** importe de novo com *Root Directory* `apps/web`. Variável: `NEXT_PUBLIC_API_URL` (endereço da API).
+4. Volte à API e ajuste `WEB_ORIGIN` com o endereço final da web.
+
+> Plano Hobby da Vercel é só para uso pessoal e não comercial: serve para testar; para cobrar taxa de verdade, é preciso o plano Pro.
+
 ### Dados
 
 `DATA_DRIVER=memoria` (padrão) roda com dados de exemplo que somem ao reiniciar. Para usar o Supabase:

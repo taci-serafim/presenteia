@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { criarApp } from "../src/app.js";
+import { criarApp } from "../src/rotas.js";
 import { RepoMemoria } from "../src/repo/memoria.js";
 import { dadosDeExemplo } from "../src/repo/seed.js";
 import type { Metodo } from "../src/dominio.js";
