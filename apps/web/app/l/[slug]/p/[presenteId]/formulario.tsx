@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Aviso, Cartao } from "@/components/ui/blocos";
@@ -165,7 +166,10 @@ export function FormularioPresente({
           <span className="titulo text-3xl">{reais(total)}</span>
         </div>
         <p className="text-sm text-apoio">
-          Você paga exatamente esse valor, sem taxa. Ele vira dinheiro pra {nomeAniversariante}.
+          Você paga exatamente esse valor, sem taxa.{" "}
+          <Link href="/como-funciona" target="_blank" className="font-semibold text-tinta underline underline-offset-4">
+            Como funciona
+          </Link>
         </p>
         {erroGeral && <Aviso variante="erro">{erroGeral}</Aviso>}
         <Botao type="submit" tamanho="lg" disabled={enviando || total <= 0} seta>

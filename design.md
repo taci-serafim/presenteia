@@ -23,6 +23,7 @@ Identidade herdada de tacianaserafim.com.br (extraída do site em 01/12/2026). T
 - Foco: anel `tinta` de 3 px com 2 px de folga, visível em todo elemento clicável.
 - Títulos curtos, em maiúsculas; rótulo pequeno em caixa alta acima (como no site).
 - Separador decorativo: ✱.
+- Nas telas do convidado, falar de presente, cota e valor; não destacar que o presente vira dinheiro, nunca afirmar que o item será comprado ou entregue, e manter o link "Como funciona" no rodapé e no checkout (ver spec).
 - Textos: pessoais, curtos, calorosos, segunda pessoa ("seu presente", "pra Ana"). Erro diz o que houve e o que fazer.
 - Movimento: só na confirmação (confete) e em feedback curto (< 300 ms). Nada anima com `prefers-reduced-motion: reduce`.
 - Celular primeiro: tudo cabe em 360 px de largura.
